@@ -21,3 +21,9 @@ services:
         read_only: true
         bind:
           create_host_path: false
+      - type: bind
+        source: ${AURORA_KNOWN_HOSTS:?set a verified OpenSSH known_hosts file}
+        target: /etc/ssh/ssh_known_hosts
+        read_only: true
+        bind:
+          create_host_path: false
