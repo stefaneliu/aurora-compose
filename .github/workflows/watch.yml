@@ -9,7 +9,7 @@ permissions:
 concurrency: upstream-review
 jobs:
   check:
-    if: github.repository == 'stefaneliu/aurora-compose'
+    if: github.event.repository.private == false && github.repository == 'stefaneliu/aurora-compose'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
