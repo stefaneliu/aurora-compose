@@ -1,0 +1,23 @@
+# Merge with a compatible Aurora stack. Image tags must exist on the target host.
+services:
+  backend:
+    image: aurora-backend:multi-key
+    environment:
+      AURORA_SSH_KEYS: "${AURORA_SSH_KEYS:-}"
+  worker:
+    image: aurora-backend:multi-key
+    environment:
+      AURORA_SSH_KEYS: "${AURORA_SSH_KEYS:-}"
+    volumes:
+      - type: bind
+        source: ${AURORA_SSH_KEY_DIR:?set an absolute key directory outside the repository}
+        target: /run/aurora-keys
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${AURORA_GLOBAL_KEY:?set the path to the existing shared private key}
+        target: /app/ansible/env/ssh_key
+        read_only: true
+        bind:
+          create_host_path: false

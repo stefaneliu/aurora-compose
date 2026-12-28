@@ -34,7 +34,9 @@ jobs:
           GENERATE_SOURCEMAP: 'false'
           CI: 'false'
         run: |
+          sed -i "s|https://registry.yarnpkg.com/|https://registry.npmjs.org/|g" yarn.lock
           yarn install --frozen-lockfile --ignore-scripts --ignore-engines
+          CI=true yarn test --runInBand --watchAll=false
           yarn build
       - name: Build local images only
         run: |
