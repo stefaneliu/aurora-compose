@@ -2,6 +2,10 @@
 
 `custom-0189` 对应官方 Compose 0.18.9。拉取时使用 `git clone --recurse-submodules -b custom-0189 https://github.com/stefaneliu/aurora-compose.git`。请勿把真实密钥、数据库或运行目录放进仓库、Docker 构建目录或 Actions。
 
+## 面板签名与隐私
+
+部署前，在仓库和构建目录之外生成至少 32 字节的随机密钥，使用仅后端运行用户可读的文件保存。将 AURORA_JWT_KEY_FILE 设置为这个文件的绝对路径。Compose 将其只读挂载给后端，认证模块缺少有效配置时拒绝启动。轮换后重建后端并刷新反向代理，原登录会话失效。回滚也应保留独立密钥，不恢复旧默认值。前后端均不启用 Sentry。
+
 ## 登录方式
 
 - 选择 **SSH 密码** 时，编辑已有密码服务器可留空保留密码。切换到密码时需要输入新密码。sudo 密码独立管理。

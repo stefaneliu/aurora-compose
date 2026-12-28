@@ -2,7 +2,15 @@
 services:
   backend:
     image: aurora-backend:multi-key
+    volumes:
+      - type: bind
+        source: ${AURORA_JWT_KEY_FILE:?set external signing key file}
+        target: /run/secrets/aurora_jwt
+        read_only: true
+        bind:
+          create_host_path: false
     environment:
+      SECRET_KEY_FILE: /run/secrets/aurora_jwt
       AURORA_SSH_KEYS: "${AURORA_SSH_KEYS:-}"
   worker:
     image: aurora-backend:multi-key
