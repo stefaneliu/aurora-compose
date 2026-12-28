@@ -1,0 +1,21 @@
+name: Upstream review
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 1 * * *'
+permissions:
+  contents: write
+  issues: write
+concurrency: upstream-review
+jobs:
+  check:
+    if: github.repository == 'stefaneliu/aurora-compose'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          submodules: false
+      - run: bash scripts/watch.sh
+        env:
+          GH_TOKEN: ${{ github.token }}

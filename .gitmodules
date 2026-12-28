@@ -1,9 +1,9 @@
 [submodule "backend"]
 	path = backend
-	url = git@github.com:Aurora-Admin-Panel/backend.git
+	url = https://github.com/stefaneliu/aurora-backend.git
 [submodule "frontend"]
 	path = frontend
-	url = git@github.com:Aurora-Admin-Panel/frontend-old.git
+	url = https://github.com/stefaneliu/aurora-frontend-old.git
 [submodule "deploy"]
 	path = deploy
-	url = git@github.com:Aurora-Admin-Panel/deploy.git
+	url = https://github.com/aurora-admin-panel/deploy.git
