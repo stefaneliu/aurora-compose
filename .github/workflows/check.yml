@@ -1,0 +1,43 @@
+name: Multi-key compatibility
+on:
+  workflow_dispatch:
+  push:
+    branches: [custom-0189]
+  pull_request:
+    branches: [custom-0189]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - name: Test database round trip, switching and Ansible key selection
+        working-directory: backend
+        run: |
+          pip install 'pydantic<2' ansible-runner==2.4.0 ansible-core==2.16.11 SQLAlchemy==1.3.22 fastapi==0.63.0
+          python -m unittest discover -s tests -v
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build editor
+        working-directory: frontend
+        env:
+          NODE_OPTIONS: --openssl-legacy-provider
+          GENERATE_SOURCEMAP: 'false'
+          CI: 'false'
+        run: |
+          yarn install --frozen-lockfile --ignore-scripts --ignore-engines
+          yarn build
+      - name: Build local images only
+        run: |
+          docker build -t aurora-ui:test frontend
+          docker build -t aurora-backend:test backend
+          docker run --rm --network none aurora-backend:test python -m unittest discover -s tests -v
